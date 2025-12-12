@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@keyframes scroll {
+    0%{
+        transform: translateX(0);
+    }
+    100%{
+        transform: translateX(-90%);
+    }
+}
+.animate-scroll{
+         animation: scroll 20s linear ;
+}
+
+.bg-img-hd {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease-out;
+}
+
+.scroll-reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* PaintDivider.css */
+
+.paint-divider {
+  width: 100%;
+  height: 40px;                 /* line ki motai */
+  background:
+    /* upar ka dark edge */
+    linear-gradient(
+      to bottom,
+      #d9d9d9 0%,
+     #b3b3b3 25%,
+     #8a8a8a 50%
+      #5e5e5e 75%,
+      #3a3a3a 100%
+    );
+  position: relative;
+  overflow: hidden;
+}
+
+/* rough / brush edge feel */
+.paint-divider::before,
+.paint-divider::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 18px;
+  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.7) 0, transparent 60%);
+  opacity: 0.8;
+}
+
+/* top edge noise */
+.paint-divider::before {
+  top: -14px;
+  mix-blend-mode: multiply;
+}
+
+/* bottom edge noise (optional, thoda subtle) */
+.paint-divider::after {
+  bottom: -14px;
+  transform: scaleY(-1);
+  mix-blend-mode: multiply;
+  opacity: 0.35;
+}
+
+
